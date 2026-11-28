@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>poll results · drip coffee</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#faf4f1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/poll-results.css">
+</head>
+<body>
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="top">
+    <div class="top-inner">
+      <a href="/" class="brand" aria-label="drip coffee & baked goods home">
+        <img src="/assets/drip-circle-logo.svg" alt="" width="40" height="40" class="brand-mark">
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section id="gate">
+        <h1 class="hero-title">poll results</h1>
+        <p class="lede">this page is private.</p>
+        <hr class="rule">
+        <form id="gate-form" autocomplete="off">
+          <label class="field-label" for="results-key">results key</label>
+          <div class="key-row">
+            <input id="results-key" type="password" autocomplete="current-password" spellcheck="false" enterkeyhint="go">
+            <button type="button" id="toggle-key">show</button>
+          </div>
+          <p class="form-error" id="gate-error" hidden></p>
+          <button class="submit" type="submit">view responses</button>
+        </form>
+      </section>
+
+      <section id="board" hidden>
+        <p class="eyebrow">private</p>
+        <h1 class="hero-title">poll results</h1>
+        <p class="total" id="total"></p>
+        <p class="note">each person can pick two, so the bars can add up to more than the total.</p>
+
+        <h2>what would make drip better</h2>
+        <div id="choice-list"></div>
+
+        <h2>by shop</h2>
+        <div id="shop-list" class="shops"></div>
+
+        <h2>in their words</h2>
+        <div id="write-ins"></div>
+
+        <p class="form-error" id="board-error" role="alert" hidden></p>
+        <div class="actions">
+          <button class="submit" id="download" type="button">download csv</button>
+          <button class="quiet" id="refresh" type="button">refresh</button>
+          <button class="quiet" id="lock" type="button">lock</button>
+        </div>
+        <p class="fine">times in central time.</p>
+        <p><a class="back-link" href="/poll">view the poll</a></p>
+      </section>
+
+      <p class="loading" id="loading" hidden>gathering responses…</p>
+    </div>
+  </main>
+
+  <script src="/poll-results.js" defer></script>
+</body>
+</html>
