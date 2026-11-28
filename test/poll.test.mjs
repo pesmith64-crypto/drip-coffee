@@ -28,11 +28,11 @@ describe("poll page copy", () => {
     assert.deepEqual(choiceValues(html, "location"), LOCATIONS);
     const inside = CHOICES.indexOf("faster service inside");
     assert.equal(CHOICES[inside + 1], "friendlier baristas");
-    assert.match(html, /help us make drip better/);
+    assert.match(html, /help us make Drip better/);
     assert.match(html, /2 quick taps, about 20 seconds\./);
-    assert.match(html, /what would make drip better for you\?/);
+    assert.match(html, /what would make Drip better for you\?/);
     assert.match(html, /pick up to 2/);
-    assert.match(html, /which drip do you go to most\?/);
+    assert.match(html, /which Drip do you go to most\?/);
     assert.match(html, /if you could change one thing, what would it be\?/);
     assert.match(html, /<h1 class="thanks-title"[^>]*>thanks!<\/h1>/);
     assert.match(html, /we read every one\./);
@@ -51,8 +51,8 @@ describe("poll page copy", () => {
 
   test("the link preview points at a branded image", async () => {
     const html = await readFile(path.join(root, "poll.html"), "utf8");
-    assert.match(html, /property="og:title" content="help us make drip better"/);
-    assert.match(html, /property="og:description" content="2 quick taps, about 20 seconds\. tell us what would make drip better\."/);
+    assert.match(html, /property="og:title" content="help us make Drip better"/);
+    assert.match(html, /property="og:description" content="2 quick taps, about 20 seconds\. tell us what would make Drip better\."/);
     assert.match(html, /property="og:image" content="https:\/\/mydripcoffee\.com\/assets\/poll-og\.png"/);
     assert.match(html, /name="twitter:card" content="summary_large_image"/);
   });
@@ -62,7 +62,7 @@ describe("validation", () => {
   test("accepts two choices and an empty note", () => {
     const result = validateSubmission({
       choices: ["friendlier baristas", "faster service inside"],
-      location: "brookings",
+      location: "Brookings",
       oneThing: "",
     });
     assert.equal(result.ok, true);
@@ -75,13 +75,13 @@ describe("validation", () => {
     const missing = validateSubmission({
       choices: ["something else"],
       somethingElse: "   ",
-      location: "lake norden",
+      location: "Lake Norden",
     });
     assert.equal(missing.ok, false);
     const kept = validateSubmission({
       choices: ["something else", "longer or earlier hours"],
       somethingElse: "  a real breakfast sandwich ",
-      location: "watertown",
+      location: "Watertown",
       oneThing: "open a little earlier",
     });
     assert.equal(kept.ok, true);
@@ -93,11 +93,11 @@ describe("validation", () => {
     assert.equal(
       validateSubmission({
         choices: ["faster drive-through", "faster service inside", "friendlier baristas"],
-        location: "lake norden",
+        location: "Lake Norden",
       }).ok,
       false
     );
-    assert.equal(validateSubmission({ choices: ["brookings"], location: "brookings" }).ok, false);
+    assert.equal(validateSubmission({ choices: ["Brookings"], location: "Brookings" }).ok, false);
     assert.equal(
       validateSubmission({ choices: ["faster drive-through"], location: "sioux falls" }).ok,
       false
@@ -105,7 +105,7 @@ describe("validation", () => {
     assert.equal(
       validateSubmission({
         choices: ["faster drive-through"],
-        location: "lake norden",
+        location: "Lake Norden",
         oneThing: "a".repeat(401),
       }).ok,
       false
@@ -121,7 +121,7 @@ describe("summary", () => {
         createdAt: "2026-11-28T15:00:00.000Z",
         choices: ["friendlier baristas", "faster service inside"],
         somethingElse: "",
-        location: "lake norden",
+        location: "Lake Norden",
         oneThing: "softer chairs",
       },
       {
@@ -129,16 +129,16 @@ describe("summary", () => {
         createdAt: "2026-11-28T16:00:00.000Z",
         choices: ["something else"],
         somethingElse: "more oat milk",
-        location: "brookings",
+        location: "Brookings",
         oneThing: "",
       },
     ]);
     assert.equal(summary.total, 2);
     const baristas = summary.choices.find((row) => row.label === "friendlier baristas");
     assert.equal(baristas.count, 1);
-    assert.equal(baristas.byLocation["lake norden"], 1);
-    assert.equal(baristas.byLocation.brookings, 0);
-    assert.equal(summary.locations.find((row) => row.label === "watertown").count, 0);
+    assert.equal(baristas.byLocation["Lake Norden"], 1);
+    assert.equal(baristas.byLocation.Brookings, 0);
+    assert.equal(summary.locations.find((row) => row.label === "Watertown").count, 0);
     assert.equal(summary.writeIns[0].somethingElse, "more oat milk");
     assert.equal(summary.writeIns[1].oneThing, "softer chairs");
   });
@@ -148,7 +148,7 @@ describe("summary", () => {
       {
         id: "a",
         createdAt: "2026-11-28T15:00:00.000Z",
-        location: "watertown",
+        location: "Watertown",
         choices: ["something else"],
         somethingElse: 'say "hi"',
         oneThing: "=cmd",
@@ -180,7 +180,7 @@ describe("poll api", { concurrency: false }, () => {
         headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify({
           choices: ["faster drive-through"],
-          location: "lake norden",
+          location: "Lake Norden",
           drip_hp: "https://spam.example",
         }),
       })
@@ -193,7 +193,7 @@ describe("poll api", { concurrency: false }, () => {
         headers: { "content-type": "application/json", accept: "application/json" },
         body: JSON.stringify({
           choices: ["friendlier baristas", "faster service inside"],
-          location: "lake norden",
+          location: "Lake Norden",
           oneThing: "remember names",
           drip_hp: "",
         }),
@@ -214,7 +214,7 @@ describe("poll api", { concurrency: false }, () => {
     const body = await results.json();
     assert.equal(body.total, 1);
     assert.equal(body.choices.find((row) => row.label === "friendlier baristas").count, 1);
-    assert.equal(body.locations.find((row) => row.label === "lake norden").count, 1);
+    assert.equal(body.locations.find((row) => row.label === "Lake Norden").count, 1);
     assert.equal(body.writeIns[0].oneThing, "remember names");
 
     const csv = await handleResults(
@@ -233,7 +233,7 @@ describe("poll api", { concurrency: false }, () => {
       createdAt: "2026-11-28T12:00:00.000Z",
       choices: ["longer or earlier hours"],
       somethingElse: "",
-      location: "watertown",
+      location: "Watertown",
       oneThing: "",
     });
     process.env.CONTEXT = "deploy-preview";

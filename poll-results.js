@@ -80,7 +80,7 @@
       track.appendChild(fill);
       var split = el("div", "bar-split");
       var byLocation = row.byLocation || {};
-      ["lake norden", "brookings", "watertown"].forEach(function (shop) {
+      ["Lake Norden", "Brookings", "Watertown"].forEach(function (shop) {
         split.appendChild(el("span", "", shop + " " + (byLocation[shop] || 0)));
       });
       card.appendChild(top);

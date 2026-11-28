@@ -95,7 +95,7 @@
       return;
     }
     if (!location) {
-      showError("q2", "choose the drip you go to most.");
+      showError("q2", "choose the Drip you go to most.");
       return;
     }
 

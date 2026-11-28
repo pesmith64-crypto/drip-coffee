@@ -10,7 +10,7 @@ function page(title, inner) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>${escapeHtml(title)} · drip coffee</title>
+  <title>${escapeHtml(title)} · Drip coffee</title>
   <link rel="stylesheet" href="/poll.css">
 </head>
 <body>
@@ -37,7 +37,7 @@ function ok(request) {
     return html(
       page(
         "thanks",
-        `<h1 class="hero-title">thanks!</h1><p class="lede">we read every one.</p><p><a class="back-link" href="/">back to drip</a></p>`
+        `<h1 class="hero-title">thanks!</h1><p class="lede">we read every one.</p><p><a class="back-link" href="/">back to Drip</a></p>`
       )
     );
   }

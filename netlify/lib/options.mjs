@@ -10,7 +10,7 @@ export const CHOICES = [
   "something else",
 ];
 
-export const LOCATIONS = ["lake norden", "brookings", "watertown"];
+export const LOCATIONS = ["Lake Norden", "Brookings", "Watertown"];
 
 export const SOMETHING_ELSE = "something else";
 

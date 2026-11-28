@@ -38,20 +38,20 @@ export function validateSubmission(input) {
 
   const rawChoices = input.choices;
   if (!Array.isArray(rawChoices) || rawChoices.length > MAX_CHOICES) {
-    return { ok: false, error: "pick 1 or 2 things that would make drip better." };
+    return { ok: false, error: "pick 1 or 2 things that would make Drip better." };
   }
 
   const picked = new Set();
   for (const item of rawChoices) {
     if (typeof item !== "string" || !CHOICES.includes(item.trim())) {
-      return { ok: false, error: "pick 1 or 2 things that would make drip better." };
+      return { ok: false, error: "pick 1 or 2 things that would make Drip better." };
     }
     picked.add(item.trim());
   }
 
   const choices = CHOICES.filter((choice) => picked.has(choice));
   if (choices.length < 1 || choices.length > MAX_CHOICES) {
-    return { ok: false, error: "pick 1 or 2 things that would make drip better." };
+    return { ok: false, error: "pick 1 or 2 things that would make Drip better." };
   }
 
   let somethingElse = "";
@@ -69,7 +69,7 @@ export function validateSubmission(input) {
   const locationRaw = asString(input.location);
   const location = locationRaw == null ? "" : locationRaw.trim();
   if (!LOCATIONS.includes(location)) {
-    return { ok: false, error: "choose the drip you go to most." };
+    return { ok: false, error: "choose the Drip you go to most." };
   }
 
   const noteRaw = asString(input.oneThing);

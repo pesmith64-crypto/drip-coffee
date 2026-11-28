@@ -22,7 +22,6 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-body);
-  text-transform: lowercase;
 }
 
 button,
