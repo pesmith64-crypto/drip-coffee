@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { escapeHtml, html, json, wantsPage } from "../lib/http.mjs";
-import { saveResponse } from "../lib/store.mjs";
+import { saveResponse, TEST_MARKER } from "../lib/store.mjs";
 import { validateSubmission } from "../lib/validate.mjs";
 
 function page(title, inner) {
@@ -93,14 +93,21 @@ export async function handleSubmit(request) {
     ...result.value,
   };
 
+  const markedTest = typeof record.oneThing === "string" && record.oneThing.includes(TEST_MARKER);
+
   try {
-    await saveResponse(record);
+    await saveResponse(record, request);
   } catch (err) {
     console.error("poll save failed");
     console.error(err && err.message ? err.message : err);
+    if (markedTest && !wantsPage(request)) {
+      const detail = String(err && err.message ? err.message : err).slice(0, 400);
+      return json({ error: "save failed", detail }, 500);
+    }
     return fail(request, "something went wrong. try again in a moment.", 500);
   }
 
+  if (markedTest && !wantsPage(request)) return json({ ok: true, id: record.id });
   return ok(request);
 }
 

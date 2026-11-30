@@ -5,6 +5,7 @@ import path from "node:path";
 import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { CHOICES, LOCATIONS } from "../netlify/lib/options.mjs";
+import { responsePrefix, usesNetlifyBlobs } from "../netlify/lib/store.mjs";
 import { summarize, toCsv } from "../netlify/lib/summary.mjs";
 import { validateSubmission } from "../netlify/lib/validate.mjs";
 
@@ -160,6 +161,29 @@ describe("summary", () => {
   });
 });
 
+describe("blob store selection", () => {
+  test("production functions use the site store when NETLIFY is unset", () => {
+    assert.equal(usesNetlifyBlobs({}), false);
+    assert.equal(usesNetlifyBlobs({ NETLIFY: "true" }), true);
+    assert.equal(usesNetlifyBlobs({ SITE_ID: "57f72704-b426-4562-b4ca-f9f5dde36307" }), true);
+    assert.equal(usesNetlifyBlobs({ URL: "https://mydripcoffee.com" }), true);
+    const runtime = { SITE_ID: "57f72704-b426-4562-b4ca-f9f5dde36307" };
+    assert.equal(responsePrefix(new Request("https://mydripcoffee.com/api/poll"), runtime), "prod/");
+    assert.equal(
+      responsePrefix(new Request("https://drip-coffee-site.netlify.app/api/poll"), runtime),
+      "prod/"
+    );
+    assert.equal(
+      responsePrefix(new Request("https://deploy-preview-5--drip-coffee-site.netlify.app/api/poll"), runtime),
+      "preview/deploy-preview-5/"
+    );
+    assert.equal(responsePrefix(undefined, { CONTEXT: "production" }), "prod/");
+    assert.equal(responsePrefix(undefined, { CONTEXT: "deploy-preview", REVIEW_ID: "12" }), "preview/12/");
+    assert.equal(responsePrefix(undefined, { CONTEXT: "local" }), "local/");
+    assert.equal(responsePrefix(undefined, {}), "local/");
+  });
+});
+
 describe("poll api", { concurrency: false }, () => {
   let dir;
 
@@ -169,6 +193,12 @@ describe("poll api", { concurrency: false }, () => {
     process.env.POLL_RESULTS_KEY = "test-key";
     process.env.CONTEXT = "local";
     delete process.env.NETLIFY;
+    delete process.env.SITE_ID;
+    delete process.env.SITE_NAME;
+    delete process.env.URL;
+    delete process.env.NETLIFY_BLOBS_CONTEXT;
+    delete process.env.AWS_LAMBDA_FUNCTION_NAME;
+    delete process.env.LAMBDA_TASK_ROOT;
 
     const { handleSubmit } = await import("../netlify/functions/poll-submit.mjs");
     const { handleResults } = await import("../netlify/functions/poll-results.mjs");
@@ -249,6 +279,8 @@ describe("poll api", { concurrency: false }, () => {
     process.env.POLL_DATA_FILE = path.join(dir, "empty.json");
     process.env.CONTEXT = "local";
     delete process.env.NETLIFY;
+    delete process.env.SITE_ID;
+    delete process.env.URL;
     delete process.env.POLL_RESULTS_KEY;
     const { handleResults } = await import("../netlify/functions/poll-results.mjs");
     const res = await handleResults(new Request("http://local/api/poll/results"));
