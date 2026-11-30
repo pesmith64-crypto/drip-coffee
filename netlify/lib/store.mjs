@@ -13,9 +13,10 @@ let recoveryPromise;
 let lastRecovery = { copied: 0 };
 
 // NETLIFY and CONTEXT are build-time variables. Netlify does not inject them into
-// serverless functions. Functions do get SITE_ID, SITE_NAME, and URL. Gating on
-// NETLIFY === "true" made production write each answer to the instance's /tmp,
-// which the other function never sees and a new instance or deploy throws away.
+// serverless functions. Functions do get SITE_ID, SITE_NAME, and URL. Checked on
+// the live functions: NETLIFY and CONTEXT were unset, and SITE_ID was set.
+// Gating on NETLIFY === "true" made production write each answer to the instance's
+// /tmp, which the other function never sees and a new instance or deploy throws away.
 export function usesNetlifyBlobs(env = process.env) {
   if (
     env.NETLIFY === "true" ||
