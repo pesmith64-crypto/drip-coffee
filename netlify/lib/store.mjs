@@ -5,9 +5,6 @@ import { getDeployStore, getStore, listStores } from "@netlify/blobs";
 
 const STORE_NAME = "poll-responses";
 
-// Customers text this exact phrase only in the persistence check. Real notes do not.
-export const TEST_MARKER = "AGENT TEST PLEASE DELETE";
-
 let writeChain = Promise.resolve();
 let recoveryPromise;
 let lastRecovery = { copied: 0 };
@@ -31,23 +28,6 @@ export function usesNetlifyBlobs(env = process.env) {
   }
   if (env !== process.env) return false;
   return typeof globalThis.netlifyBlobsContext === "string" && globalThis.netlifyBlobsContext.length > 0;
-}
-
-export function runtimeDiagnostics() {
-  return {
-    netlifyEnv: process.env.NETLIFY === "true",
-    siteId: Boolean(process.env.SITE_ID),
-    siteName: Boolean(process.env.SITE_NAME),
-    url: Boolean(process.env.URL),
-    context: Boolean(process.env.CONTEXT),
-    blobsContext: Boolean(process.env.NETLIFY_BLOBS_CONTEXT),
-    lambda: Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT),
-    store: usesNetlifyBlobs() ? "site" : "file",
-  };
-}
-
-export function lastRecoveryResult() {
-  return lastRecovery;
 }
 
 function safeSegment(value) {
@@ -287,26 +267,10 @@ export async function saveResponse(record, request) {
   });
 }
 
-export async function deleteResponse(record, request) {
-  const key = `${responsePrefix(request)}${record.id}`;
-  if (usesNetlifyBlobs()) {
-    await siteStore().delete(key);
-    return;
-  }
-  await enqueue(async () => {
-    const data = await readFileStore();
-    delete data[key];
-    await writeFileStore(data);
-  });
-}
-
-export async function recoverNow() {
-  return recoverOnce();
-}
-
 export async function listResponses(request) {
   const prefix = responsePrefix(request);
   if (usesNetlifyBlobs()) {
+    await recoverOnce();
     const store = siteStore();
     const blobs = (await listAll(store)).filter((blob) => blob.key && blob.key.startsWith(prefix));
     const records = [];
