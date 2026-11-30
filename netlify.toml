@@ -12,16 +12,36 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# The functions' config.path handles routing for /api/poll and /api/poll/results.
+
 [[redirects]]
-  from = "/api/poll/results"
-  to = "/.netlify/functions/poll-results"
-  status = 200
+  from = "/survey"
+  to = "/poll"
+  status = 301
   force = true
 
 [[redirects]]
-  from = "/api/poll"
-  to = "/.netlify/functions/poll-submit"
-  status = 200
+  from = "/polls"
+  to = "/poll"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/poll."
+  to = "/poll"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/poll!"
+  to = "/poll"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/poll)"
+  to = "/poll"
+  status = 301
   force = true
 
 [[redirects]]
